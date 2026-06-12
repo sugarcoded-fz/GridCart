@@ -49,7 +49,7 @@ This project is a modern and responsive e-commerce product page built using **Ne
 
 ## 📸 Preview
 
-![Preview](./public/preview.png)
+https://grid-cart-fz.vercel.app/
 
 ---
 
