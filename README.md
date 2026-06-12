@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🛍️ GridCart – E-Commerce Product Page
 
-## Getting Started
+This project is a modern and responsive e-commerce product page built using **Next.js** and **Tailwind CSS** as part of my internship assessment for **SoftGrid**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Features
+
+* 🧾 Clean product layout (image, title, price, description)
+* 🛒 Add to Cart functionality
+* 🔢 Dynamic cart count in navbar
+* ✅ “Added to Cart” feedback per product
+* 🎯 Individual product state handling
+* 💅 Modern UI with Tailwind CSS
+* ✨ Smooth hover and transition effects
+
+---
+
+## 🛠️ Tech Stack
+
+* **Next.js (App Router)**
+* **React (Hooks & Context API)**
+* **Tailwind CSS**
+
+---
+
+## 📂 Project Structure
+
+```
+/app
+ ├── layout.js        # Global layout + Cart Context
+ ├── page.js          # Main page
+/components
+ ├── ProductCard.js  # Individual product UI & state
+ ├── ProductList.js  # Product grid
+ ├── Header.js  # Header
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ⚙️ How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* Each product is rendered dynamically from a data array
+* “Add to Cart” updates a global cart count using Context API
+* Each product card maintains its own state for UI feedback
+* Tailwind is used for responsive and modern styling
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📸 Preview
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+![Preview](./public/preview.png)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🧪 Installation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+git clone https://github.com/your-username/gridcart.git
+cd gridcart
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🎯 Objective
+
+The goal of this project was to demonstrate:
+
+* Component-based architecture
+* State management in React
+* Clean and scalable UI design
+* Real-world e-commerce interaction patterns
+
+---
+
+## 🙌 Acknowledgment
+
+This project was created as part of the **SoftGrid Internship Task 1**.
+
+---
+
+## 📌 Author
+
+**Fatima Zafar**
+Gujranwala, Pakistan
+Aspiring Full Stack Developer 🚀

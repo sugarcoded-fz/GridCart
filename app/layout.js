@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 import "./globals.css";
 
 const CartContext = createContext();
@@ -10,13 +10,11 @@ export const useCart = () => useContext(CartContext);
 export default function RootLayout({ children }) {
   const [cartCount, setCartCount] = useState(0);
 
-  const addToCart = () => {
-    setCartCount((prev) => prev + 1);
-  };
+  const addToCart = () => setCartCount((prev) => prev + 1);
 
   return (
     <html lang="en">
-      <body>
+      <body className="bg-gray-50 text-gray-900">
         <CartContext.Provider value={{ cartCount, addToCart }}>
           {children}
         </CartContext.Provider>
@@ -24,3 +22,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

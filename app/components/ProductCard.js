@@ -1,62 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import { useCart } from "../layout";
 
-export default function ProductCard() {
+export default function ProductCard({ product }) {
   const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
 
-  const product = {
-    title: "Wireless Headphones",
-    price: "$59.99",
-    description:
-      "High-quality wireless headphones with deep bass, noise cancellation, and 20-hour battery life.",
-    image:
-      "https://images.unsplash.com/photo-1580894894513-541e068a3e2a",
+  const handleAdd = () => {
+    addToCart();
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1200);
   };
 
   return (
-    <div style={styles.card}>
-      <img src={product.image} alt={product.title} style={styles.image} />
+    <div className="bg-white rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+      
+      <img
+        src={product.image}
+        alt={product.title}
+        className="w-full h-48 object-cover"
+      />
 
-      <h2>{product.title}</h2>
-      <p style={styles.price}>{product.price}</p>
-      <p style={styles.desc}>{product.description}</p>
+      <div className="p-4">
+        <h3 className="font-semibold text-lg">{product.title}</h3>
 
-      <button onClick={addToCart} style={styles.button}>
-        Add to Cart
-      </button>
+        <p className="text-blue-600 font-bold">
+          ${product.price.toFixed(2)}
+        </p>
+
+        <button
+          onClick={handleAdd}
+          className={`mt-4 w-full py-2 rounded-lg text-white transition
+            ${added ? "bg-green-600" : "bg-blue-600 hover:bg-blue-700"}`}
+        >
+          {added ? "Added ✓" : "Add to Cart"}
+        </button>
+      </div>
     </div>
   );
 }
-
-const styles = {
-  card: {
-    maxWidth: "400px",
-    margin: "50px auto",
-    padding: "20px",
-    border: "1px solid #ddd",
-    borderRadius: "10px",
-    textAlign: "center",
-  },
-  image: {
-    width: "100%",
-    borderRadius: "10px",
-  },
-  price: {
-    color: "green",
-    fontWeight: "bold",
-  },
-  desc: {
-    fontSize: "14px",
-    color: "#555",
-  },
-  button: {
-    marginTop: "10px",
-    padding: "10px 15px",
-    backgroundColor: "black",
-    color: "white",
-    border: "none",
-    cursor: "pointer",
-    borderRadius: "5px",
-  },
-};
